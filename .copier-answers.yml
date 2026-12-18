@@ -1,0 +1,16 @@
+# Written by Copier, which made this repository from the maintainer's repository
+# template. It records the template version and the answers, so `copier update`
+# can apply later template changes. Never edit it by hand; Copier rewrites it.
+_commit: bf1c5db
+_src_path: gh:JJoeFowler/repo-template
+contact_email: jjoefowler.dev@gmail.com
+copyright_year: 2026
+github_owner: JJoeFowler
+languages:
+- python
+- typescript
+license: mit
+maintainer_name: Joe Fowler
+project_description: Throwaway smoke test for repo-template.
+project_name: smoke-code
+repo_kind: code
