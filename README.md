@@ -2,7 +2,7 @@
 
 Throwaway smoke test for repo-template.
 
-> **Fill this README in**, then delete this note: what the project does and who it's for, how to install and use it, and a short example. Keep the sections below that still apply.
+It's a throwaway repository, made from the template before its first release to check that the CI every repository gets behaves on GitHub. It holds no code, and will be archived once the checks are done.
 
 ## Layout
 
