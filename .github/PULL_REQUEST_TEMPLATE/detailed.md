@@ -43,7 +43,6 @@ Example: Fixes how the Python package rounds a number exactly halfway between tw
 - **Parts affected:**
   - [ ] `docs/`: the repository's documentation and style guides
   - [ ] `python/`
-  - [ ] `typescript/`
   - [ ] `tools/`: the repository's development tools
   - [ ] CI, release, or repository configuration, including `.editorconfig`
 
@@ -134,7 +133,6 @@ Which exact code you tested, so a reviewer knows your results apply to what they
 - [ ] Markdown: `tools/markdown/check_markdown.py` passes, so every tracked Markdown file is unwrapped, has no trailing spaces, and has no broken relative link
 - [ ] Repository tools, in `tools/`: Ruff, mypy, and pytest
 - [ ] Python, in `python/`: `ruff format --check`, `ruff check`, `mypy --strict`, and `pytest`
-- [ ] TypeScript, in `typescript/`: `npm run check`
 
 **Test cases performed:**
 

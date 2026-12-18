@@ -15,7 +15,7 @@ Read [README.md](README.md) first, and the README of the part you're working on 
 The repository follows the template's layout, with each kind of content in its own top-level folder:
 
 - `docs/`: the repository's own documentation, and the shared style guides in `docs/style/`.
-- `python/`, `typescript/`: the code in each language. Put new code in its language's folder; CI starts checking a language once its project is in place there. A project's build, package metadata, and tests read only its own folder and shared files outside the language folders that aren't Markdown: never another language's folder, and never Markdown outside its own folder, such as the root README: [CONTRIBUTING.md](CONTRIBUTING.md#what-a-project-may-read) explains why.
+- `python/`: the code in each language. Put new code in its language's folder; CI starts checking a language once its project is in place there. A project's build, package metadata, and tests read only its own folder and shared files outside the language folders that aren't Markdown: never another language's folder, and never Markdown outside its own folder, such as the root README: [CONTRIBUTING.md](CONTRIBUTING.md#what-a-project-may-read) explains why.
 - Only the languages this repository uses have folders, guides, and CI jobs. Adding another one is a template update, not a new folder made by hand: [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language) says how, and it needs the maintainer's approval. Never remove a language from `.copier-answers.yml`, or change the kind or the license there, and never add a `content/` folder: CI fails on each.
 - `tools/`: the repository's own development tools.
 - The governance files, such as this one, stay at the root.
@@ -45,10 +45,6 @@ uv run --locked ruff format --check .
 uv run --locked ruff check .
 uv run --locked mypy --strict .
 uv run --locked pytest
-
-# TypeScript, in typescript/, with Node.js; "check" runs tsc, ESLint, Prettier's check, and Vitest
-npm ci
-npm run check
 ```
 
 - Report exactly what ran and what passed. Never invent a test result, and never call a check that couldn't run a pass.
@@ -63,7 +59,7 @@ npm run check
 
 ## Code style and tests
 
-Follow [STYLE.md](STYLE.md), and the file for your language in [docs/style/](docs/style/): [Python](docs/style/python.md), [TypeScript](docs/style/typescript.md), with [Content](docs/style/content.md) for Markdown. In short:
+Follow [STYLE.md](STYLE.md), and the file for your language in [docs/style/](docs/style/): [Python](docs/style/python.md), with [Content](docs/style/content.md) for Markdown. In short:
 
 - Every docstring or doc comment is a specification written from the intended behavior, detailed enough to implement the function from, including its traps. Documentation always says more than the name.
 - Comments explain why, not what. Names are full words that say exactly what a value is: ask "the result of what?" before writing `result`. Types are complete, in strict mode.

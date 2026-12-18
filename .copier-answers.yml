@@ -8,7 +8,6 @@ copyright_year: 2026
 github_owner: JJoeFowler
 languages:
 - python
-- typescript
 license: mit
 maintainer_name: Joe Fowler
 project_description: Throwaway smoke test for repo-template.

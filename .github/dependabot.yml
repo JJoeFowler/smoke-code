@@ -13,7 +13,6 @@
 # request, with the language's folder as the directory and a group like the ones
 # below:
 #   - "uv" for python/
-#   - "npm" for typescript/
 # Dependabot fails on a directory that doesn't exist, so only folders that hold a
 # project are listed.
 

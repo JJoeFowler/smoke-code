@@ -603,7 +603,6 @@ Everything above applies to any of the maintainer's repositories. This part is s
 |--------------|----------------------------|
 | `docs`       | The documentation, under `docs/`. |
 | `python`     | The Python project, under `python/`. |
-| `typescript` | The TypeScript project, under `typescript/`. |
 | `tools`      | The repository's development tools, under `tools/`. |
 
 Add any narrower scopes the repository needs. For example: `fix(python): round halfway values in toFixed as V8 does`. A change that spans several parts leaves the scope out, and changes to the workflows use the `ci` type with no scope.
@@ -615,7 +614,6 @@ Every check runs from one workflow, `.github/workflows/ci.yml`, on every pull re
 - **markdown**, on every change: unwrap-markdown's `--check` and the trailing-whitespace check on every tracked Markdown file except those listed in `.unwrapignore`, and the link check on every tracked Markdown file.
 - **repository tools**, on every change: the tools' own Ruff, mypy, and pytest checks.
 - **python**, once `python/` holds a project, with `pyproject.toml` and `uv.lock`: the oldest supported Python and the newest release, on Linux and Windows.
-- **typescript**, once `typescript/` holds a project, with `package.json` and `package-lock.json`: the oldest supported Node.js release line and the newest long-term-support line, on Linux and Windows.
 
 The final `all checks` job is the one required check (see [One required check](#one-required-check)).
 
@@ -640,7 +638,7 @@ Every release has a changelog entry, written for someone deciding whether to upg
 
 ### Preparing a release
 
-The version lives in each package's manifest, such as `python/pyproject.toml` or `typescript/package.json`, and in a section of `CHANGELOG.md`, and they must all agree. A release starts with an ordinary pull request into `main`, such as `build: prepare the 0.2.0 release`, that sets every package's version and turns the changelog's Unreleased section into the new version's section, with today's date, leaving a new, empty Unreleased section above it. It's reviewed, approved, and merged like any other change, and CI must pass on it.
+The version lives in each package's manifest, such as `python/pyproject.toml`, and in a section of `CHANGELOG.md`, and they must all agree. A release starts with an ordinary pull request into `main`, such as `build: prepare the 0.2.0 release`, that sets every package's version and turns the changelog's Unreleased section into the new version's section, with today's date, leaving a new, empty Unreleased section above it. It's reviewed, approved, and merged like any other change, and CI must pass on it.
 
 ### Tagging a release
 

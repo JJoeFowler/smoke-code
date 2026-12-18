@@ -74,7 +74,6 @@ jobs:
     timeout-minutes: 10
     outputs:
       python: ${{ steps.decide.outputs.python }}
-      typescript: ${{ steps.decide.outputs.typescript }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -98,7 +97,7 @@ jobs:
         run: >-
           uv run --locked --no-dev --project tools
           python tools/ci/decide_jobs.py
-          --kind code --license mit --languages python typescript
+          --kind code --license mit --languages python
           --event "$EVENT_NAME" --base-revision "$BASE_REVISION"
 
   markdown:
@@ -211,44 +210,9 @@ jobs:
       - name: Run the tests
         run: uv run --locked pytest
 
-  typescript:
-    name: typescript (${{ matrix.os }}, Node.js ${{ matrix.node-version }})
-    needs: changes
-    if: needs.changes.outputs.typescript == 'true'
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-        # The oldest release line the project supports, which is the minimum in
-        # typescript/package.json, and the newest long-term-support line.
-        node-version: ["22", "lts/*"]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        working-directory: typescript
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node-version }}
-
-      - name: Install the locked dependencies
-        run: npm ci
-      # The package's "check" script runs the compiler with --noEmit in strict mode,
-      # ESLint, Prettier's check, and "vitest run", as docs/style/typescript.md
-      # requires.
-      - name: Run every check
-        run: npm run check
-
   all-checks:
     name: all checks
-    needs: [changes, markdown, tools, python, typescript]
+    needs: [changes, markdown, tools, python]
     # Runs even when a job it waits on failed or was skipped, so it always reports.
     if: always()
     runs-on: ubuntu-latest

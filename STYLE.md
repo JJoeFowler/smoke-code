@@ -14,7 +14,6 @@ The standard is stricter than most projects' because most of the code here is wr
 This file holds the rules that apply in every language: how to document, name, structure, and test code. Each language then has its own file for what only applies there, such as docstring layout, type checking, formatting, and the test framework:
 
 - [Python](docs/style/python.md)
-- [TypeScript](docs/style/typescript.md)
 - [Content](docs/style/content.md), for the writing and notes in `content/`, and the Markdown rules every file follows
 
 Read this file first, then the file for the language you're working in. A rule lives in one place only: the language files link back here rather than repeating it. Every repository built from the maintainer's template has this file and the guide for each language it uses; a language added later brings its guide with it, so the standard is the same everywhere.

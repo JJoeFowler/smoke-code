@@ -16,7 +16,6 @@ body:
       # clearer to someone reporting a bug.
       options:
         - Python
-        - TypeScript
         - The documentation or the repository itself
     validations:
       required: true

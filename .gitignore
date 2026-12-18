@@ -11,14 +11,6 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 
-# Node.js packages installed by npm (never committed; recreate them with `npm ci`)
-node_modules/
-
-# Caches and logs written by the TypeScript development tools
-*.tsbuildinfo
-.eslintcache
-npm-debug.log*
-
 # Coverage and build output, if they're ever produced, including the package
 # files that the packaging tools write
 .coverage

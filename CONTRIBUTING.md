@@ -62,7 +62,6 @@ Every repository made from the maintainer's template has the same top-level fold
 |--------|-----------------|
 | `docs/` | The repository's own documentation, such as how-to guides, and the style guides every repository shares, in `docs/style/`. |
 | `python/` | The Python project, with its `pyproject.toml` and `uv.lock`. |
-| `typescript/` | The TypeScript project, with its `package.json` and `package-lock.json`. |
 | `tools/` | The repository's own development tools: the Markdown check and the script that decides which CI jobs run. |
 
 The governance files, such as this one, the README, and the commit message guide, stay at the root, where GitHub looks for them.
@@ -73,16 +72,16 @@ A language's folder holds nothing but a short README until its project is added.
 
 Only the languages a repository uses have a folder, a style guide, CI jobs, and, for C#, its settings and tools; the others aren't there. To add one, update from the template with a new answer that lists **every** language the repository should have, the ones it has now and the new one, at the template release it's already on, so nothing else changes in the same update. The release is the `_commit` value in `.copier-answers.yml`, written below as `<current-tag>`. Do it on a branch from a clean checkout, then review and commit the result like any other change.
 
-This repository has `python` and `typescript`. To add `csharp`, for example, in Bash:
+This repository has `python`. To add `typescript`, for example, in Bash:
 
 ```bash
-uvx copier@9.19.1 update --defaults --vcs-ref <current-tag> --data 'languages=["python", "typescript", "csharp"]'
+uvx copier@9.19.1 update --defaults --vcs-ref <current-tag> --data 'languages=["python", "typescript"]'
 ```
 
 PowerShell passes the quotes differently, so there, or anywhere quoting gets awkward, put the answer in a file instead. Create `.local/new-languages.yml`, in the ignored `.local/` folder so the checkout stays clean, holding this one line:
 
 ```yaml
-languages: ["python", "typescript", "csharp"]
+languages: ["python", "typescript"]
 ```
 
 Then run:
@@ -144,10 +143,6 @@ uv run --locked ruff format --check .
 uv run --locked ruff check .
 uv run --locked mypy --strict .
 uv run --locked pytest
-
-# TypeScript, in typescript/, with Node.js; "check" runs tsc, ESLint, Prettier's check, and Vitest
-npm ci
-npm run check
 ```
 
 All checks must pass before a pull request is merged; a required check is never excused as "not applicable". In a substantial pull request, say which revision you tested, on which operating system, and with which language versions. If a command says a lockfile is out of date, stop rather than regenerating it: changing a lockfile changes the dependencies, which needs the maintainer's approval like any other change.
@@ -166,7 +161,7 @@ These habits save the most time, and they're what the pull request templates' ch
 
 ## Code style
 
-The code is written mostly by AI assistants and reviewed by a person, so it's held to a higher standard of documentation than most projects: every docstring is a specification, comments explain why, names say exactly what a value is, and tests are named for what they check, follow Arrange-Act-Assert with every step explained, and check independently worked-out results. [STYLE.md](STYLE.md) is the full standard for every language, and explains the reasons. The rules for each language this repository uses are in [docs/style/](docs/style/): [Python](docs/style/python.md), [TypeScript](docs/style/typescript.md), with [Content](docs/style/content.md) for the writing in `content/` and the Markdown rules every file follows. Please read STYLE.md and the file for your language before writing code here.
+The code is written mostly by AI assistants and reviewed by a person, so it's held to a higher standard of documentation than most projects: every docstring is a specification, comments explain why, names say exactly what a value is, and tests are named for what they check, follow Arrange-Act-Assert with every step explained, and check independently worked-out results. [STYLE.md](STYLE.md) is the full standard for every language, and explains the reasons. The rules for each language this repository uses are in [docs/style/](docs/style/): [Python](docs/style/python.md), with [Content](docs/style/content.md) for the writing in `content/` and the Markdown rules every file follows. Please read STYLE.md and the file for your language before writing code here.
 
 ## Content
 
